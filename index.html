@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Usuario</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="relative isolate overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10">
+        <div class="absolute left-[-8rem] top-[-6rem] h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl"></div>
+        <div class="absolute right-[-6rem] top-20 h-80 w-80 rounded-full bg-fuchsia-400/20 blur-3xl"></div>
+        <div class="absolute bottom-[-10rem] left-1/3 h-96 w-96 rounded-full bg-emerald-400/20 blur-3xl"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.06),_transparent_40%)]"></div>
+      </div>
+
+      <main class="mx-auto flex min-h-screen w-full max-w-6xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+        <section class="grid w-full overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-2xl shadow-black/40 backdrop-blur md:grid-cols-2">
+          <aside class="relative hidden p-10 md:block">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyan-400/20 via-sky-400/10 to-transparent"></div>
+            <div class="relative z-10 space-y-6">
+              <span class="inline-flex rounded-full border border-cyan-300/40 bg-cyan-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">Nueva cuenta</span>
+              <h1 class="text-4xl font-black leading-tight text-white">Acceso rapido y seguro</h1>
+              <p class="max-w-sm text-sm leading-6 text-slate-300">
+                Formulario simplificado con los datos minimos para registrar una cuenta.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-200">
+                <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-cyan-300"></span>Validacion automatica de email y contrasena</li>
+                <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-emerald-300"></span>Contrasena robusta con reglas minimas</li>
+                <li class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-fuchsia-300"></span>Diseno responsive para movil y desktop</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="p-6 sm:p-8 lg:p-10">
+            <div class="mb-7 md:hidden">
+              <h1 class="text-3xl font-black text-white">Registro</h1>
+              <p class="mt-2 text-sm text-slate-300">Solo email y contrasena.</p>
+            </div>
+
+            <form id="registro-form" class="space-y-5" action="#" method="post" autocomplete="on" novalidate>
+              <div class="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+                <span id="step-indicator">Paso 1 de 2</span>
+                <span>Registro</span>
+              </div>
+
+              <div id="step-1" class="space-y-5">
+                <label class="block space-y-2">
+                  <span class="text-sm font-semibold text-slate-200">Email</span>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    maxlength="120"
+                    autocomplete="email"
+                    placeholder="correo@ejemplo.com"
+                    class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-2.5 text-sm text-white outline-none ring-0 placeholder:text-slate-500 transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/30"
+                  />
+                  <span id="email-error" class="hidden rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                    Ingresa un email valido, por ejemplo: nombre@dominio.com.
+                  </span>
+                </label>
+
+                <label class="block space-y-2">
+                  <span class="text-sm font-semibold text-slate-200">Contrasena</span>
+                  <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    required
+                    minlength="8"
+                    maxlength="64"
+                    autocomplete="new-password"
+                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+                    title="Minimo 8 caracteres, con mayuscula, minuscula y numero."
+                    placeholder="********"
+                    class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-2.5 text-sm text-white outline-none ring-0 placeholder:text-slate-500 transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/30"
+                  />
+                  <span id="contrasena-error" class="hidden rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                    Debe tener minimo 8 caracteres, una mayuscula, una minuscula y un numero.
+                  </span>
+                </label>
+
+                <p class="rounded-xl border border-white/10 bg-slate-950/40 px-4 py-3 text-xs leading-5 text-slate-300">
+                  La contrasena debe incluir al menos una mayuscula, una minuscula y un numero.
+                </p>
+
+                <button
+                  id="next-step"
+                  type="button"
+                  class="w-full rounded-xl bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 px-5 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-slate-950 shadow-lg shadow-cyan-400/25 transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900"
+                >
+                  Continuar
+                </button>
+              </div>
+
+              <div id="step-2" class="hidden space-y-5">
+                <label class="block space-y-2">
+                  <span class="text-sm font-semibold text-slate-200">Pais</span>
+                  <select
+                    id="pais"
+                    name="pais"
+                    required
+                    class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-2.5 text-sm text-white outline-none ring-0 transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/30"
+                  >
+                    <option value="" selected>Selecciona tu pais</option>
+                    <option value="es">Espana</option>
+                    <option value="mx">Mexico</option>
+                    <option value="co">Colombia</option>
+                    <option value="ar">Argentina</option>
+                    <option value="other">Otro</option>
+                  </select>
+                  <span id="pais-error" class="hidden rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                    Selecciona un pais para continuar.
+                  </span>
+                </label>
+
+                <label class="block space-y-2">
+                  <span class="text-sm font-semibold text-slate-200">Telefono</span>
+                  <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    required
+                    pattern="[0-9+ ]{8,15}"
+                    title="Ingresa entre 8 y 15 digitos. Puedes usar + y espacios."
+                    autocomplete="tel"
+                    placeholder="+34 600 123 456"
+                    class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-2.5 text-sm text-white outline-none ring-0 placeholder:text-slate-500 transition focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/30"
+                  />
+                  <span id="telefono-error" class="hidden rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                    Ingresa un telefono valido (8 a 15 digitos, con + opcional).
+                  </span>
+                </label>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    id="prev-step"
+                    type="button"
+                    class="rounded-xl border border-white/20 bg-slate-900/40 px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-slate-100 transition hover:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-white/30"
+                  >
+                    Volver
+                  </button>
+
+                  <button
+                    type="submit"
+                    class="rounded-xl bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 px-5 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-slate-950 shadow-lg shadow-cyan-400/25 transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900"
+                  >
+                    Crear cuenta
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./index.js"></script>
+  </body>
+</html>
